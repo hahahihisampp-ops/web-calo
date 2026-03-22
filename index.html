@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>AI Calo + Meal 7 Ngày + Chat</title>
+<style>
+body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:20px}
+.container{max-width:520px;margin:auto;background:#1e293b;padding:20px;border-radius:15px}
+input,select,button{width:90%;padding:10px;margin:8px;border-radius:10px;border:none}
+button{background:#22c55e;color:white;font-weight:bold;cursor:pointer}
+#chat{height:200px;overflow:auto;background:#020617;padding:10px;border-radius:10px;margin-top:10px;text-align:left}
+#plan{margin-top:15px;text-align:left}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>🔥 AI Calo + Meal 7 Ngày + Workout</h2>
+<input id="age" placeholder="Tuổi">
+<input id="weight" placeholder="Cân nặng">
+<input id="height" placeholder="Chiều cao">
+<select id="goal">
+<option value="cut">Giảm cân</option>
+<option value="bulk">Tăng cân</option>
+</select>
+<button onclick="generatePlan()">Tạo kế hoạch 7 ngày</button>
+
+<div id="plan"></div>
+
+<h3>🤖 Chat AI</h3>
+<div id="chat"></div>
+<input id="msg" placeholder="Hỏi AI (vd: tạo thực đơn 7 ngày)">
+<button onclick="send()">Gửi</button>
+</div>
+
+<script>
+function generatePlan(){
+let w=weight.value,h=height.value,a=age.value;
+let bmr=10*w+6.25*h-5*a+5;
+let tdee=bmr*1.4;
+let cal=goal.value==='cut'?tdee-500:tdee+300;
+
+let meals=["Trứng + yến mạch","Ức gà + cơm","Cá + rau","Bò + khoai","Salad + trứng","Cá hồi + bơ","Gà + khoai lang"];
+let workouts=["Cardio 30p","Tập ngực + tay","Tập lưng","Tập chân","HIIT","Nghỉ","Full body"];
+
+let html=`🔥 Calo mục tiêu: ${Math.round(cal)}<br><br>`;
+
+for(let i=0;i<7;i++){
+let meal=meals[Math.floor(Math.random()*meals.length)];
+let work=workouts[Math.floor(Math.random()*workouts.length)];
+html+=`<b>Ngày ${i+1}</b><br>🍽️ ${meal}<br>🏋️ ${work}<br><br>`;
+}
+
+plan.innerHTML=html;
+}
+
+function send(){
+let input=msg.value.toLowerCase();
+chat.innerHTML+=`<div>👤 ${input}</div>`;
+
+let reply="";
+
+if(input.includes("7 ngày")){
+reply="Bạn có thể bấm nút 'Tạo kế hoạch 7 ngày' để AI tạo thực đơn và bài tập tự động";
+}
+else if(input.includes("giảm")){
+reply="Giảm cân: giữ calo thấp hơn TDEE và tập cardio + tạ";
+}
+else if(input.includes("tập")){
+reply="Bạn nên tập 4-5 buổi/tuần, kết hợp cardio và gym";
+}
+else{
+reply="Hãy ăn sạch, đủ protein và tập luyện đều đặn";
+}
+
+setTimeout(()=>{
+chat.innerHTML+=`<div>🤖 ${reply}</div>`;
+chat.scrollTop=chat.scrollHeight;
+},500);
+
+msg.value="";
+}
+</script>
+</body>
+</html>
